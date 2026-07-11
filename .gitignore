@@ -1,0 +1,16 @@
+## Build outputs
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+
+## IDE and environment files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## App Settings Secrets (if you customize them later)
+appsettings.Development.json

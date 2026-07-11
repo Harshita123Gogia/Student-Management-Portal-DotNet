@@ -1,0 +1,59 @@
+@model StudentManagementPortal.Models.ViewModels.DashboardViewModel
+@{ Layout = "_Layout"; }
+
+<div class="container mt-2">
+    <h2 class="mb-4 text-dark">Welcome to Command Center Overview</h2>
+    
+    <div class="row mb-4 g-3">
+        <div class="col-md-6">
+            <div class="card text-white bg-primary shadow-sm h-100">
+                <div class="card-body d-flex flex-column justify-content-center text-center">
+                    <h5 class="card-title text-uppercase opacity-75">Active Registry Count</h5>
+                    <p class="card-text display-3 m-0 font-weight-bold">@Model.TotalStudents</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card text-white bg-success shadow-sm h-100">
+                <div class="card-body d-flex flex-column justify-content-center text-center">
+                    <h5 class="card-title text-uppercase opacity-75">Aggregated Attendance Metric</h5>
+                    <p class="card-text display-3 m-0 font-weight-bold">@Model.OverallAttendanceRate.ToString("0.0")%</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white p-3">
+            <h5 class="m-0">💡 Automated Grade Performance Statistics</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th style="width: 30%">Student Base Profile</th>
+                        <th style="width: 70%">Evaluated Average Grade Distribution Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if(!Model.TopStudentsReport.Any()){
+                        <tr><td colspan="2" class="text-center text-muted py-3">No evaluation analytical points populated yet.</td></tr>
+                    }
+                    @foreach(var student in Model.TopStudentsReport)
+                    {
+                        <tr>
+                            <td><strong>@student.StudentName</strong></td>
+                            <td>
+                                <div class="progress" style="height: 22px;">
+                                    <div class="progress-bar bg-info text-dark font-weight-bold" role="progressbar" style="width: @student.AveragePercentage%">
+                                        @student.AveragePercentage.ToString("0.0")%
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

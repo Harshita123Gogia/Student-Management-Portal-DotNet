@@ -1,0 +1,42 @@
+@model IEnumerable<StudentManagementPortal.Models.Student>
+@{ Layout = "_Layout"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Student Matrix Explorer</h2>
+    <a asp-action="Register" class="btn btn-primary">+ Register New Entry</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-4">
+    <div class="col-md-9">
+        <input type="text" name="searchString" class="form-control" placeholder="Filter through names or unique registry keys..." />
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-dark w-100">Query Records</button>
+    </div>
+</form>
+
+<div class="bg-white rounded shadow-sm">
+    <table class="table table-striped table-hover align-middle mb-0">
+        <thead class="table-dark">
+            <tr>
+                <th>Roll Number</th>
+                <th>Full Name</th>
+                <th>Email Address</th>
+                <th>Department</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if(!Model.Any()){
+                <tr><td colspan="4" class="text-center py-4 text-muted">No records found matching query filter inputs.</td></tr>
+            }
+            @foreach (var item in Model) {
+                <tr>
+                    <td><strong>@item.RollNumber</strong></td>
+                    <td>@item.FirstName @item.LastName</td>
+                    <td>@item.Email</td>
+                    <td><span class="badge bg-secondary">@item.Department</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

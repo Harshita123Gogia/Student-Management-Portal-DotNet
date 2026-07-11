@@ -1,0 +1,24 @@
+@model StudentManagementPortal.Models.ViewModels.LoginViewModel
+@{ Layout = "_Layout"; }
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow-lg p-4">
+            <h3 class="text-center mb-4">Faculty Portal Login</h3>
+            <form asp-action="Login" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                <div class="mb-3">
+                    <label asp-for="FacultyId" class="form-label">Faculty ID Code</label>
+                    <input asp-for="FacultyId" class="form-control" placeholder="e.g. FAC101" />
+                    <span asp-validation-for="FacultyId" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" class="form-control" type="password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-2">Sign In</button>
+            </form>
+        </div>
+    </div>
+</div>
